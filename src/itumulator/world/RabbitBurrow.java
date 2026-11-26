@@ -8,7 +8,6 @@ public class RabbitBurrow implements NonBlocking {
 
     Location location;
     World world;
-    // Rabbit rabbit;
 
     // List<Rabbit> rabbits;
     List<RabbitBurrow> exits = new ArrayList<>();
@@ -28,7 +27,6 @@ public class RabbitBurrow implements NonBlocking {
 
     // Kaniner graver huller
     public RabbitBurrow(World world, Location location) { // Rabbit rabbit
-        // this.rabbit = rabbit;
         this.world = world;
         this.location = location;
         if (world.containsNonBlocking(location)) return;
@@ -37,7 +35,7 @@ public class RabbitBurrow implements NonBlocking {
         // rabbits.add(rabbit);
     }
 
-    public void addExit(Location location) { // Rabbit rabbit
+    public void addExit(Location location) {
         if (!world.containsNonBlocking(location)) {
             RabbitBurrow rb = new RabbitBurrow(world, location); // rabbit
             exits.add(rb);
@@ -46,6 +44,10 @@ public class RabbitBurrow implements NonBlocking {
 
 //    public void addRabbit(Rabbit rabbit) {
 //        if (!rabbits.contains(rabbit)) rabbits.add(rabbit);
+//    }
+
+//    public void removeRabbit(Rabbit rabbit) {
+//        if (rabbits.contains(rabbit)) rabbits.remove(rabbit);
 //    }
 
 //    public void setRabbit(Rabbit rabbit) {
