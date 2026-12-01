@@ -1,12 +1,11 @@
-package itumulator.simulator;
-
+import itumulator.simulator.Actor;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
 import java.util.List;
 
 public class RabbitHole implements Actor, NonBlocking {
-    List<Rabbit> occupants;
+    List<Animal> occupants;
 
     @Override
     public void act(World world) {

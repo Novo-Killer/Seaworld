@@ -1,35 +1,39 @@
+import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Random;
 import java.util.Scanner;
 
+import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
-import itumulator.simulator.Grass;
-import itumulator.simulator.Rabbit;
 import itumulator.world.Location;
 import itumulator.world.World;
 
 public class Main {
 
     public static void main(String[] args) {
-        int size = 5;
-        Program p = new Program(size, 800, 75);
-
-        World w = p.getWorld();
+//        int size = 5;
+//        Program p = new Program(size, 800, 75);
+//
+//        World w = p.getWorld();
 
         // w.setTile(new Location(0, 0), new <MyClass>());
 
         // p.setDisplayInformation(<MyClass>.class, new DisplayInformation(<Color>, "<ImageName>"));
 
+        Program p = startWorldWithFile("t1-1a.txt");
 
+        World w = p.getWorld();
 
-
+        p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.yellow));
+        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green));
+        p.setDisplayInformation(RabbitBurrow.class, new DisplayInformation(Color.ORANGE));
 
         p.show();
     }
 
 
-    private static void startWorldWithFile(String fileName) {
+    private static Program startWorldWithFile(String fileName) {
         File f = new File(String.format("Data/week-1/%s", fileName));
 
         try (Scanner myReader = new Scanner(f)) {
@@ -38,21 +42,37 @@ public class Main {
 
             while (myReader.hasNextLine()) {
                 String[] s = myReader.nextLine().split(" ");
+                if (s.length == 1) {
+                    continue;
+                }
                 String entity = s[0];
-                int amount = Integer.parseInt(s[1]);
+
+                String rawAmount = s[1];
+                int amount;
+                if (rawAmount.contains("-")) {
+                    Random r = new Random();
+                    String[] between = rawAmount.split("-");
+
+                    amount = r.nextInt(Integer.parseInt(between[0]), Integer.parseInt(between[1]));
+                } else {
+                    amount = Integer.parseInt(rawAmount);
+                }
 
                 Object entityClass = null;
-                switch (entity) {
-                    case "rabbit":
-                        entityClass = new Rabbit();
-                        break;
-                    case "grass":
-                        entityClass = new Grass();
-                        break;
-                    default:
-                        System.out.println("Cannot resolve the system: " + entity);
-                }
+                WolfPack pack = new WolfPack();
                 for (int i = 0; i < amount; i++) {
+                    switch (entity) {
+                        case "rabbit":
+                            entityClass = new Rabbit();
+                            break;
+                        case "grass":
+                            entityClass = new Grass();
+                            break;
+                        case "wolf":
+                            entityClass = new Wolf(pack);
+                        default:
+                            System.out.println("Cannot resolve the system: " + entity);
+                    }
                     Random random = new Random();
                     int xCord = random.nextInt(w.getSize());
                     int yCord = random.nextInt(w.getSize());
@@ -66,10 +86,12 @@ public class Main {
                     w.setTile(l, entityClass);
                 }
             }
-
+            return p;
 
         } catch (FileNotFoundException e) {
             System.out.println(String.format("File not found with error message: %s", e.getMessage()));
+//            throw e;
+            return null;
         }
     }
 }

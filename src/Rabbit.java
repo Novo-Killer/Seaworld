@@ -1,60 +1,74 @@
-package itumulator.simulator;
-
-import com.sun.jdi.connect.IllegalConnectorArgumentsException;
+import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
 
 import java.util.*;
 
-public class Rabbit implements Actor{
+
+public class Rabbit extends Animal implements Actor {
 
     int age;
-    double energy;
     boolean hasEaten;
     private final int deathAge;
+    private boolean isInHole;
 
-    RabbitHole hole;
+    RabbitBurrow hole;
 
     public Rabbit() {
         age = 0;
+        isInHole = false;
         energy = calculateEnergy(0);
         this.deathAge = new Random().nextInt(5) + 8;
     }
 
     @Override
     public void act(World world) {
-        Set<Location> nearbyTiles = getNearbyTiles(world);
-        Map<Object, List<Location>> classMap = getTileClass(world, nearbyTiles);
+        Map<Object, List<Location>> classMap = null;
+        if (!isInHole) {
+            Set<Location> nearbyTiles = getNearbyTiles(world);
+            classMap = getTileClass(world, nearbyTiles);
+
+            energy += 5;
+
+            Location targetLocation = nextLocation(classMap);
+            if (targetLocation != null) {
+                Object tile = world.getTile(targetLocation);
+                if (tile != null && tile.getClass() == Grass.class) {
+                    world.delete(tile);
+                    hasEaten = true;
+                }
+                move(targetLocation, world);
+            }
+            if (age > 0) {
+                reproduce(world, classMap);
+            }
+        }
+
+
+        if (hole == null) {
+            Location holeLocation = searchForHole(classMap);
+            if (holeLocation != null) {
+                hole = (RabbitBurrow) world.getTile(holeLocation);
+            } else if (world.getNonBlocking(world.getLocation(this)) == null) {
+                hole = new RabbitBurrow(world, world.getLocation(this));
+            }
+        } else if (!world.isDay() && !isInHole) {
+            enterHole(world);
+        } else if (isInHole) {
+            exitHole(world);
+        }
+
 
 
         checkForDeath(world);
-        Location targetLocation = nextLocation(classMap);
-        if (targetLocation != null) {
-            if (world.getTile(world.getLocation(this)).getClass() == Grass.class) {
-                world.delete(world.getTile(targetLocation));
-                hasEaten = false;
-            }
-            move(targetLocation, world);
-        }
-        if (age > 0) {
-            reproduce(world, classMap);
-        }
-
+        age += 1;
 
     }
 
     private void checkForDeath(World world) {
         if (age > this.deathAge) {
-            world.delete(this);
+            super.die(world);
         }
-    }
-
-    private void move(Location target, World world) {
-        if (energy <= 10) {
-            return;
-        }
-        energy -= 10;
-        world.move(this, target);
     }
 
     private List<Location> searchForFood(World world, Set<Location> tileset) {
@@ -67,23 +81,10 @@ public class Rabbit implements Actor{
         return grassTiles;
     }
 
-    private Map<Object, List<Location>> getTileClass(World world, Set<Location> nearbyTiles) {
-        Map<Object, List<Location>> map = new HashMap<>();
-        for (Location tile : nearbyTiles) {
-            Object obj = world.getTile(tile);
-            if (!map.containsKey(obj.getClass())) {
-                map.put(obj.getClass(), new ArrayList<>());
-            }
-            map.get(obj.getClass()).add(tile);
-        }
-
-        return map;
-    }
-
 
     private Location nextLocation(Map<Object, List<Location>> map) {
         List<Location> targets;
-        if (!map.get(Grass.class).isEmpty()) {
+        if (map.get(Grass.class) != null) {
             targets = map.get(Grass.class);
         } else {
             targets = map.get(null);
@@ -105,13 +106,14 @@ public class Rabbit implements Actor{
 
     private void enterHole(World world) {
         world.remove(this);
-        hole.addRabbit(this);
+//        hole.addRabbit(this);
+        isInHole = true;
     }
 
     private void exitHole(World world) {
         world.setTile(world.getLocation(hole), this);
         energy = calculateEnergy(age);
-        age += 1;
+        isInHole = false;
     }
 
 
@@ -131,10 +133,18 @@ public class Rabbit implements Actor{
         }
     }
 
-    private Set<Location> getNearbyTiles(World world) {
-        return world.getSurroundingTiles();
-    }
 
+    private Location searchForHole(Map<Object, List<Location>> map) {
+        if (map.containsKey(RabbitBurrow.class)) {
+            List<Location> holes = map.get(RabbitBurrow.class);
+
+
+            Random r = new Random();
+
+            return holes.get(r.nextInt(holes.size()));
+        }
+        return null;
+    }
 
 
 }
