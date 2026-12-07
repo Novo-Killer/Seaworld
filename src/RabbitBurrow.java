@@ -19,10 +19,7 @@ public class RabbitBurrow implements NonBlocking {
     // Fil initialisere et hul (tilfældig placering)
     public RabbitBurrow(World world) {
         this.world = world;
-        Random r = new Random();
-        int x = r.nextInt(world.getSize());
-        int y = r.nextInt(world.getSize());
-        Location location = new Location(x, y);
+        Location location = new Helper().getRandomLocation(world);
         this.location = location;
         if (world.containsNonBlocking(location)) return;
         world.setTile(location, this);

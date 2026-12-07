@@ -7,11 +7,11 @@ import itumulator.simulator.Actor;
 import java.util.Random;
 
 public class Bush implements Actor, Consumable, NonBlocking {
-    private int berries;
-    private int tries;
-    private static final int MAXTRIES = 5;
-    private static final int MAXBERRIES = 7;
-    private static int ENERGYPERBERRY = 10;
+    protected int berries;
+    protected int tries;
+    protected static final int MAXTRIES = 5;
+    protected static final int MAXBERRIES = 7;
+    protected static double ENERGYPERBERRY = 10.0;
 
     Bush(World world) {
         berries = 3;
@@ -21,7 +21,7 @@ public class Bush implements Actor, Consumable, NonBlocking {
         world.setTile(l, this);
     }
 
-    private void grow() {
+    protected void grow() {
         if (tries >= MAXTRIES && berries <= MAXBERRIES) {
             berries++;
             tries = 0;
@@ -43,7 +43,7 @@ public class Bush implements Actor, Consumable, NonBlocking {
         berries = 0;
     }
 
-    public int energyReturn() {
+    public double energyReturn() {
         return berries * ENERGYPERBERRY;
     }
 

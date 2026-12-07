@@ -47,6 +47,7 @@ public class Animal {
     }
 
     protected void die(World world) {
-        world.delete(this);
+        world.remove(this);
+        
     }
 }

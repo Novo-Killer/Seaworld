@@ -26,6 +26,19 @@ public class Bear extends Animal implements Actor {
         territory.add(spawn);
     }
 
+    public Bear(World w, Location location) {
+        age = 0;
+        deathAge = new Random().nextInt(10) + 20;
+        super.energy = 100.0;
+        super.strength = 10.0;
+        world = w;
+        Location spawn = location;
+        this.spawn = spawn;
+        w.setTile(spawn, this);
+        territory = w.getSurroundingTiles(spawn, TERRITORYRADIUS);
+        territory.add(spawn);
+    }
+
     private boolean checkSurroundings(Set<Location> surroundings) {
         for (Location location : surroundings) {
             Object tileContent = world.getTile(location);

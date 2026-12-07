@@ -1,4 +1,4 @@
 interface Consumable {
-    public int energyReturn();
+    public double energyReturn();
     public void eat();
 }
