@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="88625938-fa32-482b-a2c6-2e5a04e4a8e3" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="MIXED" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;history&quot;: [
+    {
+      &quot;state&quot;: &quot;OPEN&quot;
+    }
+  ],
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;
+  }
+}</component>
+  <component name="GitHubPullRequestState">{
+  &quot;prStates&quot;: [
+    {
+      &quot;id&quot;: {
+        &quot;id&quot;: &quot;PR_kwDOVr031s8AAAABSwCOgQ&quot;,
+        &quot;number&quot;: 1
+      },
+      &quot;lastSeen&quot;: 1795979306575
+    },
+    {
+      &quot;id&quot;: {
+        &quot;id&quot;: &quot;PR_kwDOVr031s8AAAABUfR16w&quot;,
+        &quot;number&quot;: 2
+      },
+      &quot;lastSeen&quot;: 1796638452710
+    }
+  ]
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/frosty-sudo/Seaworld.git&quot;,
+    &quot;accountId&quot;: &quot;d7fc710c-95dc-4a46-9f5a-e25077af38ac&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000840022122481" />
+      <entry key="MS500" value="1.1870968025566921" />
+      <entry key="S2" value="2.0550449175302257" />
+      <entry key="S5" value="2.542070376121827" />
+      <entry key="S10" value="2.7549353316573706" />
+      <entry key="S30" value="2.914427625157357" />
+      <entry key="S60" value="2.9567077318647126" />
+      <entry key="M2" value="2.978225747356386" />
+      <entry key="M5" value="2.9912593434577155" />
+      <entry key="M10" value="2.9956244951268003" />
+      <entry key="M15" value="2.9970818451059933" />
+      <entry key="M30" value="2.998540346407741" />
+      <entry key="H1" value="2.9992700291070262" />
+      <entry key="H2" value="2.9996349785217324" />
+      <entry key="H4" value="2.9998174802519753" />
+      <entry key="D1" value="2.9999695787906804" />
+      <entry key="W1" value="2.9999956540823094" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9396016493909614" />
+      <entry key="MS500" value="1.1679430505146422" />
+      <entry key="S2" value="2.0337707481452116" />
+      <entry key="S5" value="2.528899212853609" />
+      <entry key="S10" value="2.747271190104939" />
+      <entry key="S30" value="2.911597117685654" />
+      <entry key="S60" value="2.95525550142017" />
+      <entry key="M2" value="2.9774901902879014" />
+      <entry key="M5" value="2.9909628288498933" />
+      <entry key="M10" value="2.9954758536963038" />
+      <entry key="M15" value="2.996982665296636" />
+      <entry key="M30" value="2.998490713701595" />
+      <entry key="H1" value="2.999245202046026" />
+      <entry key="H2" value="2.9996225623133057" />
+      <entry key="H4" value="2.9998112714781615" />
+      <entry key="D1" value="2.9999685439020345" />
+      <entry key="W1" value="2.999995506238796" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="3MJgFLKat05NZn9CSeWGhe3iV8R" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/tmsno/Dokumenter/Seaworld/Data&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\tmsno\Dokumenter\Seaworld\Data" />
+    </key>
+    <key name="ExtractSuperBase.RECENT_KEYS">
+      <recent name="itumulator.simulator" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="Main" />
+      <module name="Seaworld" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.Main" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="88625938-fa32-482b-a2c6-2e5a04e4a8e3" name="Changes" comment="" />
+      <created>1795073987014</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795073987014</updated>
+    </task>
+    <task id="LOCAL-00001" summary="Rabbit implementation">
+      <option name="closed" value="true" />
+      <created>1795470567204</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1795470567204</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Wolf and animal implementation.">
+      <option name="closed" value="true" />
+      <created>1796136863997</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796136863997</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Rabbit implementation" />
+    <MESSAGE value="Animals commit" />
+    <MESSAGE value="Animals commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="Animals commit" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <default-breakpoints>
+        <breakpoint type="java-exception">
+          <properties>
+            <option name="NOTIFY_UNCAUGHT" value="false" />
+          </properties>
+        </breakpoint>
+      </default-breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
