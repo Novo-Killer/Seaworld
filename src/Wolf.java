@@ -16,7 +16,6 @@ public class Wolf extends Animal implements Actor {
     WolfPack pack;
 
     public Wolf(WolfPack pack) {
-        super.strength = 7;
         this.pack = pack;
         pack.addWolf(this); // safe even if main also adds it (no duplicates)
     }

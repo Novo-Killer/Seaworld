@@ -15,7 +15,6 @@ public class Rabbit extends Animal implements Actor {
     RabbitBurrow hole;
 
     public Rabbit() {
-        super.strength = 1;
         age = 0;
         isInHole = false;
         energy = calculateEnergy(0);
@@ -107,7 +106,7 @@ public class Rabbit extends Animal implements Actor {
 
     private void enterHole(World world) {
         world.remove(this);
-        hole.addRabbit(this);
+//        hole.addRabbit(this);
         isInHole = true;
     }
 

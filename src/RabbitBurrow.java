@@ -13,7 +13,7 @@ public class RabbitBurrow implements NonBlocking {
     Location location;
     World world;
 
-     List<Rabbit> rabbits;
+    // List<Rabbit> rabbits;
     List<RabbitBurrow> exits = new ArrayList<>();
 
     // Fil initialisere et hul (tilfældig placering)
@@ -30,28 +30,29 @@ public class RabbitBurrow implements NonBlocking {
     }
 
     // Kaniner graver huller
-    public RabbitBurrow(World world, Location location) {
+    public RabbitBurrow(World world, Location location) { // Rabbit rabbit
         this.world = world;
         this.location = location;
         if (world.containsNonBlocking(location)) return;
         world.setTile(location, this);
         exits.add(this);
+        // rabbits.add(rabbit);
     }
 
     public void addExit(Location location) {
         if (!world.containsNonBlocking(location)) {
-            RabbitBurrow rb = new RabbitBurrow(world, location);
+            RabbitBurrow rb = new RabbitBurrow(world, location); // rabbit
             exits.add(rb);
         }
     }
 
-    public void addRabbit(Rabbit rabbit) {
-        if (!rabbits.contains(rabbit)) rabbits.add(rabbit);
-    }
+//    public void addRabbit(Rabbit rabbit) {
+//        if (!rabbits.contains(rabbit)) rabbits.add(rabbit);
+//    }
 
-    public void removeRabbit(Rabbit rabbit) {
-        if (rabbits.contains(rabbit)) rabbits.remove(rabbit);
-    }
+//    public void removeRabbit(Rabbit rabbit) {
+//        if (rabbits.contains(rabbit)) rabbits.remove(rabbit);
+//    }
 
     public Location getLocation() { return location; }
 
