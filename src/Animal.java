@@ -7,10 +7,7 @@ public class Animal {
     double energy;
     double strength;
 
-    protected void wander(World world) {
-        Set<Location> neighbors = world.getSurroundingTiles();
-        move(new Helper().getRandomLocationFromSet(neighbors), world);
-    }
+    protected void wander(World world) { move(new Helper().getRandomLocationFromSet(world.getSurroundingTiles()), world); }
 
     protected Map<Object, List<Location>> getTileClass(World world, Set<Location> nearbyTiles) {
         Map<Object, List<Location>> map = new HashMap<>();
@@ -46,6 +43,7 @@ public class Animal {
     }
 
     protected void die(World world) {
-        world.remove(this);
+        world.delete(this);
+        new Cadaver(world, this);
     }
 }
