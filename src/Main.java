@@ -21,13 +21,14 @@ public class Main {
 
         // p.setDisplayInformation(<MyClass>.class, new DisplayInformation(<Color>, "<ImageName>"));
 
-        Program p = startWorldWithFile("t1-1a.txt");
+        Program p = startWorldWithFile("tf1-1.txt");
 
         World w = p.getWorld();
 
-        p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.yellow));
-        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green));
-        p.setDisplayInformation(RabbitBurrow.class, new DisplayInformation(Color.ORANGE));
+        p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.yellow, "rabbit-large"));
+        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green, "grass"));
+        p.setDisplayInformation(RabbitBurrow.class, new DisplayInformation(Color.ORANGE, "hole"));
+        p.setDisplayInformation(Bear.class, new DisplayInformation(Color.RED, "bear"));
 
         p.show();
     }
@@ -70,6 +71,10 @@ public class Main {
                             break;
                         case "wolf":
                             entityClass = new Wolf(pack);
+                            break;
+                        case "burrow":
+                            entityClass = new RabbitBurrow(w);
+                            break;
                         default:
                             System.out.println("Cannot resolve the system: " + entity);
                     }
