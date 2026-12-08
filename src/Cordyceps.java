@@ -9,8 +9,9 @@ public class Cordyceps extends Fungus {
     }
 
     private void infect(Animal animal) {
+        
     }
-
+    
     @Override
     public boolean spread() {
         Set<Location> nearbyTiles = world.getSurroundingTiles(world.getLocation(this), spreadingRadius);
