@@ -1,34 +1,35 @@
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.Program;
+import itumulator.world.Location;
+import itumulator.world.World;
 import java.awt.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Random;
 import java.util.Scanner;
 
-import itumulator.executable.DisplayInformation;
-import itumulator.executable.Program;
-import itumulator.world.Location;
-import itumulator.world.World;
-
 public class Main {
 
     public static void main(String[] args) {
-//        int size = 5;
-//        Program p = new Program(size, 800, 75);
-//
-//        World w = p.getWorld();
+        int size = 10;
+        Program p = new Program(5, 800, 50);
+
+        World w = p.getWorld();
 
         // w.setTile(new Location(0, 0), new <MyClass>());
 
         // p.setDisplayInformation(<MyClass>.class, new DisplayInformation(<Color>, "<ImageName>"));
 
-        Program p = startWorldWithFile("tf1-1.txt");
+//        Program p = startWorldWithFile("t1-1a.txt");
 
-        World w = p.getWorld();
+//        World w = p.getWorld();
 
-        p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.yellow, "rabbit-large"));
-        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green, "grass"));
-        p.setDisplayInformation(RabbitBurrow.class, new DisplayInformation(Color.ORANGE, "hole"));
-        p.setDisplayInformation(Bear.class, new DisplayInformation(Color.RED, "bear"));
+        p.setDisplayInformation(Bear.class, new DisplayInformation(Color.black, "bear"));
+        p.setDisplayInformation(Cadaver.class, new DisplayInformation(Color.black, "carcass"));
+        p.setDisplayInformation(Bush.class, new DisplayInformation(Color.red, "bush"));
+
+        new Bear(w);
+        new Bush(w);
 
         p.show();
     }

@@ -1,9 +1,7 @@
-import itumulator.world.World;
+import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
-import itumulator.simulator.Actor;
-
-
+import itumulator.world.World;
 import java.util.Random;
 
 public class Bush implements Actor, Consumable, NonBlocking {
@@ -22,7 +20,7 @@ public class Bush implements Actor, Consumable, NonBlocking {
     }
 
     protected void grow() {
-        if (tries >= MAXTRIES && berries <= MAXBERRIES) {
+        if (tries >= MAXTRIES && berries < MAXBERRIES) {
             berries++;
             tries = 0;
             return;

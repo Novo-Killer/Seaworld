@@ -4,7 +4,7 @@ import itumulator.world.World;
 
 import java.util.*;
 
-public class Bear extends Animal implements Actor {
+public class Bear extends Carnivore implements Actor {
 
     private static final int TERRITORYRADIUS = 2;
     private Set<Location> territory;
