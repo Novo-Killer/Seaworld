@@ -4,7 +4,6 @@ import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
-import java.util.Random;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,16 +12,13 @@ public class RabbitBurrow implements NonBlocking {
     Location location;
     World world;
 
-    // List<Rabbit> rabbits;
+    List<Rabbit> rabbits = new ArrayList<>();
     List<RabbitBurrow> exits = new ArrayList<>();
 
     // Fil initialisere et hul (tilfældig placering)
     public RabbitBurrow(World world) {
         this.world = world;
-        Random r = new Random();
-        int x = r.nextInt(world.getSize());
-        int y = r.nextInt(world.getSize());
-        Location location = new Location(x, y);
+        Location location = new Helper().getRandomLocation(world);
         this.location = location;
         if (world.containsNonBlocking(location)) return;
         world.setTile(location, this);
@@ -30,7 +26,7 @@ public class RabbitBurrow implements NonBlocking {
     }
 
     // Kaniner graver huller
-    public RabbitBurrow(World world, Location location) { // Rabbit rabbit
+    public RabbitBurrow(World world, Location location) {     // Rabbit rabbit
         this.world = world;
         this.location = location;
         if (world.containsNonBlocking(location)) return;
@@ -46,13 +42,13 @@ public class RabbitBurrow implements NonBlocking {
         }
     }
 
-//    public void addRabbit(Rabbit rabbit) {
-//        if (!rabbits.contains(rabbit)) rabbits.add(rabbit);
-//    }
+    public void addRabbit(Rabbit rabbit) {
+        if (!rabbits.contains(rabbit)) rabbits.add(rabbit);
+    }
 
-//    public void removeRabbit(Rabbit rabbit) {
-//        if (rabbits.contains(rabbit)) rabbits.remove(rabbit);
-//    }
+    public void removeRabbit(Rabbit rabbit) {
+        rabbits.remove(rabbit);
+    }
 
     public Location getLocation() { return location; }
 

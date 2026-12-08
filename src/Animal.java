@@ -5,6 +5,12 @@ import java.util.*;
 
 public class Animal {
     double energy;
+    double strength;
+
+    protected void wander(World world) {
+        Set<Location> neighbors = world.getSurroundingTiles();
+        move(new Helper().getRandomLocationFromSet(neighbors), world);
+    }
 
     protected Map<Object, List<Location>> getTileClass(World world, Set<Location> nearbyTiles) {
         Map<Object, List<Location>> map = new HashMap<>();
@@ -32,7 +38,7 @@ public class Animal {
     }
 
     protected void move(Location target, World world) {
-        if (energy <= 10) {
+        if (energy <= 10 || !world.isTileEmpty(target)) {
             return;
         }
         energy -= 10;
